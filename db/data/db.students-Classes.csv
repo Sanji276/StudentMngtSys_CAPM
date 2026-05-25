@@ -1,0 +1,6 @@
+ID,createdAt,createdBy,modifiedAt,modifiedBy,Name,Teacher,Schedule
+c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f,2024-01-10T08:00:00Z,admin,2024-01-10T08:00:00Z,admin,Class 10-A,Mr. Amitabh Chatterjee,Mon-Fri 8:00 AM - 2:00 PM
+c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f,2024-01-10T08:00:00Z,admin,2024-01-10T08:00:00Z,admin,Class 10-B,Ms. Bharati Nair,Mon-Fri 8:00 AM - 2:00 PM
+c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f,2024-01-10T08:00:00Z,admin,2024-01-10T08:00:00Z,admin,Class 11-Science,Dr. Chandrashekhar Rao,Mon-Fri 8:00 AM - 2:30 PM
+c4d5e6f7-a8b9-4c0d-1e2f-3a4b5c6d7e8f,2024-01-10T08:00:00Z,admin,2024-01-10T08:00:00Z,admin,Class 11-Commerce,Prof. Durga Prasad,Mon-Fri 8:00 AM - 2:30 PM
+c5d6e7f8-a9b0-4c1d-2e3f-4a5b6c7d8e9f,2024-01-10T08:00:00Z,admin,2024-01-10T08:00:00Z,admin,Class 12-Science,Dr. Easwaran Iyer,Mon-Fri 8:00 AM - 3:00 PM

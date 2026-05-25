@@ -1,0 +1,68 @@
+<mvc:View controllerName="studentscapmui.controller.DashboardView"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:card="sap.f.cards"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt"
+    height="100%"
+    >
+    <Page id="dashboardPage" title="{i18n>title}">
+     <headerContent>
+            <OverflowToolbar>
+                <Title
+                    text="Dashboard"
+                    level="H2"
+                />
+            </OverflowToolbar>
+        </headerContent>
+
+        <content>
+            <f:Card
+                class="sapUiMediumMargin"
+                width="300px"
+                height="120px"
+            >
+                <f:header>
+                    <card:Header
+                        title="Total Students"
+                        subtitle="Number of students enrolled"
+                    />
+                </f:header>
+
+                <f:content>
+                    <VBox class="kpiBox">
+                        <ObjectNumber
+                            inverted="true"
+                            number="{dashboard>/studentCount}"
+                            state="Information"
+                        />
+                    </VBox>
+                </f:content>
+            </f:Card>
+
+            <f:Card
+                class="sapUiMediumMargin"
+                width="300px"
+                height="120px"
+            >
+                <f:header>
+                    <card:Header
+                        title="Total Classes"
+                        subtitle="Number of classes available"
+                    />
+                </f:header>
+
+                <f:content>
+                    <VBox class="kpiBox">
+                        <ObjectNumber
+                            inverted="true"
+                            number="{dashboard>/classCount}"
+                            state="Information"
+                        />
+                    </VBox>
+                </f:content>
+            </f:Card>
+        </content>
+    </Page>
+</mvc:View>

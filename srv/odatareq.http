@@ -1,0 +1,4 @@
+GET http://localhost:4004/odata/v4/students/StudentsSet
+
+###
+GET http://localhost:4004/odata/v4/students/StudentsSet?$filter=Status eq 'Active'

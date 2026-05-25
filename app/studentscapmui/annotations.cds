@@ -1,0 +1,1 @@
+using StudentSrv as service from '../../srv/catalogsrv';

@@ -1,0 +1,345 @@
+<mvc:View
+    controllerName="studentscapmui.controller.StudentListView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"    
+    height="100%"
+>
+    <Page
+        title="Student List"
+        showNavButton="true"
+        enableScrolling="true"
+        navButtonPress=".onNavBack">
+        <!-- <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button
+                        icon="sap-icon://home"
+                        type="Transparent"
+                        tooltip="Home"/>
+                </contentLeft>
+                <contentMiddle>
+                    <Title
+                        text="Student Management"
+                        level="H1"/>
+                </contentMiddle>
+                <contentRight>
+                    <Button
+                        icon="sap-icon://action-settings"
+                        type="Transparent"
+                        tooltip="Settings"/>
+                </contentRight>
+            </Bar>
+        </customHeader> -->
+
+        <content>
+            <!-- Quick Stats cards - Fixed Version -->
+            <!-- <HBox
+                id="statsContainer"
+                width="100%"
+                justifyContent="SpaceAround"
+                class="sapUiResponsiveContentPadding sapUiSmallMarginBottom">
+                
+                <GenericTile
+                    class="sapUiTinyMargin"
+                    header="Total Students"
+                    subheader="150"
+                    mode="ActionMode">
+                    <TileContent>
+                        <NumericContent
+                            value="150"
+                            icon="sap-icon://group"
+                            withMargin="false"/>
+                    </TileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiTinyMargin"
+                    header="Active Students"
+                    subheader="142"
+                    mode="ActionMode">
+                    <TileContent>
+                        <NumericContent
+                            value="142"
+                            icon="sap-icon://accept"
+                            valueColor="Good"
+                            withMargin="false"/>
+                    </TileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiTinyMargin"
+                    header="Classes"
+                    subheader="5"
+                    mode="ActionMode">
+                    <TileContent>
+                        <NumericContent
+                            value="5"
+                            icon="sap-icon://education"
+                            withMargin="false"/>
+                    </TileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiTinyMargin"
+                    header="Inactive"
+                    subheader="8"
+                    mode="ActionMode">
+                    <TileContent>
+                        <NumericContent
+                            value="8"
+                            icon="sap-icon://alert"
+                            valueColor="Error"
+                            withMargin="false"/>
+                    </TileContent>
+                </GenericTile>
+
+            </HBox> -->
+
+            <!-- Main Content Area -->
+            <VBox
+                fitContainer="true"
+                class="sapUiResponsiveContentPadding"
+            >
+                <!-- Toolbar with Actions -->
+                <OverflowToolbar class="sapUiMediumMarginBottom">
+                    <!-- <Title
+                        text="Student List"
+                        level="H2"
+                        class="sapUiSmallMarginEnd"
+                    /> -->
+
+                    <ToolbarSpacer />
+
+                    <SearchField
+                        id="searchField"
+                        width="20rem"
+                        placeholder="Search by name, roll number, or email..."
+                        liveChange=".onSearchStudents"
+                        class="sapUiSmallMarginEnd"
+                    />
+
+                    <Button
+                        icon="sap-icon://filter"
+                        type="Transparent"
+                        tooltip="Filter"
+                    />
+
+                    <Button
+                        icon="sap-icon://sort"
+                        type="Transparent"
+                        tooltip="Sort"
+                    />
+
+                    <ToolbarSeparator />
+
+                    <Button
+                        icon="sap-icon://excel-attachment"
+                        type="Transparent"
+                        tooltip="Export to Excel"
+                    />
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        type="Transparent"
+                        tooltip="Refresh"
+                        press=".onRefreshList"
+                    />
+                </OverflowToolbar>
+
+                <!-- Main Table -->
+                <Table
+                    id="studentTable"
+                    width="100%"
+                    inset="false"
+                    growing="true"
+                    growingThreshold="8"
+                    growingScrollToLoad="true"
+                    sticky="ColumnHeaders,HeaderToolbar"
+                    mode="SingleSelectMaster"
+                    updateStarted=".onTableUpdateStarted"
+                    items="{
+        path: 'studentList>/students',
+        sorter: {
+            path: 'Name',
+            descending: false
+        }
+    }"
+                    noDataText="No students found"
+                >
+                    <!-- Columns -->
+                    <columns>
+                        <Column
+                            width="4rem"
+                            hAlign="Center"
+                        >
+                            <Text text="" />
+                        </Column>
+
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="Student Details" />
+                        </Column>
+
+                        <Column
+                            width="8rem"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="Roll No" />
+                        </Column>
+
+                        <Column
+                            width="5rem"
+                            hAlign="Center"
+                        >
+                            <Text text="Age" />
+                        </Column>
+
+                        <Column
+                            minScreenWidth="Desktop"
+                            demandPopin="true"
+                        >
+                            <Text text="Contact" />
+                        </Column>
+
+                        <Column
+                            minScreenWidth="Desktop"
+                            demandPopin="true"
+                        >
+                            <Text text="Enrollment" />
+                        </Column>
+
+                        <Column
+                            width="8rem"
+                            hAlign="Center"
+                        >
+                            <Text text="Status" />
+                        </Column>
+
+                        <Column
+                            width="6rem"
+                            hAlign="Center"
+                        >
+                            <Text text="Actions" />
+                        </Column>
+                    </columns>
+
+                    <!-- Items -->
+                    <items>
+                        <ColumnListItem
+                            type="Navigation"
+                            vAlign="Middle"
+                            press=".onStudentPress"
+                        >
+                            <cells>
+                                <!-- Avatar -->
+                                <Avatar
+                                    displayShape="Circle"
+                                    initials="{
+                                        path: 'studentList>Name',
+                                        formatter: '.formatterInitials'
+                                    }"
+                                    backgroundColor="{
+                                        path: 'studentList>Status',
+                                        formatter: '.formatterAvatarColor'
+                                    }"
+                                    size="S"
+                                />
+
+                                <!-- Student Name & Email -->
+                                <VBox>
+                                    <ObjectIdentifier
+                                        title="{studentList>Name}"
+                                        titleActive="true"
+                                    />
+                                    <Text
+                                        text="{studentList>Email}"
+                                        wrapping="false"
+                                    />
+                                </VBox>
+
+                                <!-- Roll Number -->
+                                <Text text="{studentList>RollNumber}" />
+
+                                <!-- Age -->
+                                <Text text="{studentList>Age}" />
+
+                                <!-- Contact -->
+                                <VBox>
+                                    <Text text="{studentList>PhoneNumber}" />
+                                    <!-- <Text
+                                        text="{studentList>Email}"
+                                        class="sapUiSmallMarginTop"
+                                        wrapping="false"/> -->
+                                </VBox>
+
+                                <!-- Enrollment Date -->
+                                <Text
+                                    text="{
+                                        path: 'studentList>EnrollmentDate'
+                                    }"
+                                />
+
+                                <!-- Status -->
+                                <ObjectStatus
+                                    icon="{
+                                        path: 'studentList>Status',
+                                        formatter: '.formatterStatusIcon'
+                                    }"
+                                    text="{
+                                        path: 'studentList>Status',
+                                        formatter: '.formatterStatusText'
+                                    }"
+                                    state="{
+                                        path: 'studentList>Status',
+                                        formatter: '.formatterStatusState'
+                                    }"
+                                    inverted="true"
+                                />
+
+                                <!-- Actions -->
+                                <HBox
+                                    alignItems="Center"
+                                    justifyContent="Center"
+                                >
+                                    <Button
+                                        icon="sap-icon://edit"
+                                        type="Transparent"
+                                        tooltip="Edit"
+                                        class="cursorPointer"
+                                        press=".onEditStudent"
+                                    />
+                                    <Button
+                                        icon="sap-icon://overflow"
+                                        type="Transparent"
+                                        tooltip="More"
+                                        class="cursorPointer"
+                                        press=".onMoreActions"
+                                    />
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <footer>
+            <Bar>
+                <contentLeft />
+                <contentRight>
+                    <Button
+                        text="Add Student"
+                        icon="sap-icon://add"
+                        type="Accept"
+                        press=".onAddStudent"
+                    />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

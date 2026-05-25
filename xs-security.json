@@ -1,0 +1,42 @@
+{
+  "xsappname": "studentscapm",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Student.Viewer",
+      "description": "Viewer role with read-only access"
+    },{
+      "name": "$XSAPPNAME.Student.Editor",
+      "description": "Editor role with write access"
+    },{
+      "name": "$XSAPPNAME.Student.Admin",
+      "description": "Admin role with full access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "StudentViewer",
+      "description": "Student Viewer",
+      "scope-references": [
+        "$XSAPPNAME.Student.Viewer"
+      ]
+    },{
+      "name": "StudentEditor",
+      "description": "Student Editor",
+      "scope-references": [
+        "$XSAPPNAME.Student.Viewer",
+        "$XSAPPNAME.Student.Editor"
+      ]
+    },{
+      "name": "StudentAdmin",
+      "description": "Student Admin",
+      "scope-references": [
+        "$XSAPPNAME.Student.Viewer",
+        "$XSAPPNAME.Student.Editor",
+        "$XSAPPNAME.Student.Admin"
+      ]
+    }
+  ],
+  "attributes": []
+}

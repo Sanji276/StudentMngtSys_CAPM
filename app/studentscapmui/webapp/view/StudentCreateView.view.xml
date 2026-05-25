@@ -1,0 +1,195 @@
+<mvc:View
+    controllerName="studentscapmui.controller.StudentCreateView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page
+        title="Create Student"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <!-- Student Information Section -->
+                <Panel
+                    headerText="Student Registration"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+                    
+                    <form:SimpleForm
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="4"
+                        emptySpanL="4"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        singleContainerFullSize="false">
+
+                        <form:content>
+                            <core:Title text="Student Information"/>
+
+                            <Label text="Roll Number" required="true"/>
+                            <Input
+                                placeholder="Enter Roll Number"
+                                value="{studentModel>/RollNumber}"/>
+
+                            <Label text="Full Name" required="true"/>
+                            <Input
+                                placeholder="Enter Student Name"
+                                value="{studentModel>/Name}"/>
+
+                            <Label text="Age"/>
+                            <Input
+                                type="Number"
+                                placeholder="Enter Age"
+                                value="{studentModel>/Age}"/>
+
+                            <Label text="Email"/>
+                            <Input
+                                type="Email"
+                                placeholder="Enter Email"
+                                value="{studentModel>/Email}"/>
+
+                            <Label text="Phone Number"/>
+                            <Input
+                                type="Tel"
+                                placeholder="Enter Phone Number"
+                                value="{studentModel>/PhoneNumber}"/>
+
+                            <Label text="Enrollment Date"/>
+                            <DatePicker
+                                width="100%"
+                                value="{studentModel>/EnrollmentDate}"
+                                displayFormat="yyyy-MM-dd"
+                                valueFormat="yyyy-MM-dd"/>
+
+                            <Label text="Status"/>
+                            <Select
+                                selectedKey="{studentModel>/Status}">
+                                <core:Item key="Active" text="Active"/>
+                                <core:Item key="Inactive" text="Inactive"/>
+                            </Select>
+
+                            <Label text="Class"/>
+                            <Select
+                                selectedKey="{studentModel>/Class_ID}"
+                                items="{/ClassesSet}">
+                                <core:Item key="{ID}" text="{Name}"/>
+                            </Select>
+                        </form:content>
+                    </form:SimpleForm>
+                </Panel>
+
+                <!-- Parents Information Section -->
+                <Panel
+                    headerText="Parents Information"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+                    
+                    <VBox>
+                        <Table
+                            id="parentsTable"
+                            items="{studentModel>/Parents}"
+                            noDataText="No parents added yet. Click 'Add Parent' to add.">
+
+                            <columns>
+                                <Column>
+                                    <Text text="Name"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Relationship"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Phone Number"/>
+                                </Column>
+                                <Column>
+                                    <Text text="Email"/>
+                                </Column>
+                                <Column width="3rem">
+                                    <Text text=""/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Input
+                                            value="{studentModel>Name}"
+                                            placeholder="Parent Name"
+                                            required="true"/>
+
+                                        <Select
+                                            selectedKey="{studentModel>Relationship}"
+                                            items="{relationshipModel>/relationships}"
+                                            >
+                                            <core:Item key="{relationshipModel>key}" text="{relationshipModel>text}"/>
+                                            <!-- <core:Item key="Father" text="Father"/>
+                                            <core:Item key="Mother" text="Mother"/>
+                                            <core:Item key="Brother" text="Brother"/>
+                                            <core:Item key="Sister" text="Sister"/>
+                                            <core:Item key="Guardian" text="Guardian"/> -->
+                                            
+                                        </Select>
+                                        
+                                        <Input
+                                            value="{studentModel>PhoneNumber}"
+                                            placeholder="Phone Number"/>
+
+                                        <Input
+                                            value="{studentModel>Email}"
+                                            placeholder="Email Address"/>
+
+                                        <Button
+                                            icon="sap-icon://delete"
+                                            type="Transparent"
+                                            tooltip="Remove Parent"
+                                            press="onRemoveParent"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                        <Toolbar class="sapUiSmallMarginTop">
+                            <ToolbarSpacer/>
+                            <Button
+                                text="Add Parent"
+                                type="Emphasized"
+                                icon="sap-icon://add"
+                                press="onAddParent"/>
+                        </Toolbar>
+                    </VBox>
+                </Panel>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button
+                    text="Cancel"
+                    type="Transparent"
+                    press="onCancel"/>
+                <Button
+                    text="Save Student"
+                    type="Emphasized"
+                    icon="sap-icon://save"
+                    press="onSave"/>
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

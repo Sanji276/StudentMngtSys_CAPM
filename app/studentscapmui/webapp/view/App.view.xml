@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="studentscapmui.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.f"
+    displayBlock="true"
+    height="100%">
+
+    <tnt:ToolPage
+        id="toolPage"
+        sideExpanded="true">
+
+        <!-- HEADER -->
+        <tnt:header>
+            <OverflowToolbar>
+
+                <Button
+                    icon="sap-icon://menu2"
+                    press=".onToggleMenu"/>
+
+                <Title text="Student Management System"/>
+
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Logout"
+                    icon="sap-icon://log"
+                    type="Transparent"/>
+            </OverflowToolbar>
+        </tnt:header>
+
+        <!-- SIDE NAVIGATION -->
+        <tnt:sideContent>
+
+            <tnt:SideNavigation
+                id="sideNavigation"
+                selectedKey="dashboard">
+
+                <tnt:NavigationList>
+
+                    <tnt:NavigationListItem
+                        key="dashboard"
+                        text="Dashboard"
+                        icon="sap-icon://home"
+                        select=".onDashboardPress"/>
+
+                    <tnt:NavigationListItem
+                        key="student"
+                        text="Student"
+                        icon="sap-icon://employee">
+
+                        <tnt:NavigationListItem
+                            key="studentList"
+                            text="Student List"
+                            select=".onStudentListPress"/>
+
+                        <tnt:NavigationListItem
+                            key="addStudent"
+                            text="Add Student"
+                            select=".onStudentCreatePress"/>
+
+                    </tnt:NavigationListItem>
+
+                </tnt:NavigationList>
+
+            </tnt:SideNavigation>
+
+        </tnt:sideContent>
+
+        <!-- BODY -->
+        <tnt:mainContents>
+
+            <App id="appContent"/>
+
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
+</mvc:View>

@@ -1,0 +1,21 @@
+ID,createdAt,createdBy,modifiedAt,modifiedBy,Name,PhoneNumber,Email,Relationship,Student_ID
+p1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c,2024-01-15T08:00:00Z,admin,2024-01-15T08:00:00Z,admin,Rajesh Patel,+91-9876543211,rajesh.patel@email.com,Father,a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+p2b3c4d5-e6f7-4a8b-9c0d-1e2f3a4b5c6d,2024-01-15T08:00:00Z,admin,2024-01-15T08:00:00Z,admin,Priya Patel,+91-9876543212,priya.patel@email.com,Mother,a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+p3c4d5e6-f7a8-4b9c-0d1e-2f3a4b5c6d7e,2024-01-15T08:00:00Z,admin,2024-01-15T08:00:00Z,admin,Vikram Sharma,+91-8765432110,vikram.sharma@email.com,Father,b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e
+p4d5e6f7-a8b9-4c0d-1e2f-3a4b5c6d7e8f,2024-01-15T08:00:00Z,admin,2024-01-15T08:00:00Z,admin,Neha Sharma,+91-8765432111,neha.sharma@email.com,Mother,b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e
+p5e6f7a8-b9c0-4d1e-2f3a-4b5c6d7e8f9a,2024-01-15T08:00:00Z,admin,2024-01-15T08:00:00Z,admin,Suresh Gupta,+91-7654321099,suresh.gupta@email.com,Father,c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f
+p6f7a8b9-c0d1-4e2f-3a4b-5c6d7e8f9a0b,2024-01-15T08:00:00Z,admin,2024-01-15T08:00:00Z,admin,Sunita Gupta,+91-7654321100,sunita.gupta@email.com,Mother,c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f
+p7a8b9c0-d1e2-4f3a-4b5c-6d7e8f9a0b1c,2024-01-15T08:00:00Z,admin,2024-01-15T08:00:00Z,admin,Ravi Reddy,+91-6543210988,ravi.reddy@email.com,Father,d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a
+p8b9c0d1-e2f3-4a4b-5c6d-7e8f9a0b1c2d,2024-01-15T08:00:00Z,admin,2024-01-15T08:00:00Z,admin,Lakshmi Reddy,+91-6543210989,lakshmi.reddy@email.com,Mother,d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a
+p9c0d1e2-f3a4-4b5c-6d7e-8f9a0b1c2d3e,2024-01-16T08:00:00Z,admin,2024-01-16T08:00:00Z,admin,Anil Kumar,+91-5432109877,anil.kumar@email.com,Father,e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b
+p0d1e2f3-a4b5-4c6d-7e8f-9a0b1c2d3e4f,2024-01-16T08:00:00Z,admin,2024-01-16T08:00:00Z,admin,Meera Kumar,+91-5432109878,meera.kumar@email.com,Mother,e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b
+p1e2f3a4-b5c6-4d7e-8f9a-0b1c2d3e4f5a,2024-01-16T08:00:00Z,admin,2024-01-16T08:00:00Z,admin,Deepak Nair,+91-4321098766,deepak.nair@email.com,Father,f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b0c
+p2f3a4b5-c6d7-4e8f-9a0b-1c2d3e4f5a6b,2024-01-16T08:00:00Z,admin,2024-01-16T08:00:00Z,admin,Anita Nair,+91-4321098767,anita.nair@email.com,Mother,f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b0c
+p3a4b5c6-d7e8-4f9a-0b1c-2d3e4f5a6b7c,2024-01-16T08:00:00Z,admin,2024-01-16T08:00:00Z,admin,Prakash Joshi,+91-3210987655,prakash.joshi@email.com,Father,a7b8c9d0-e1f2-4a3b-4c5d-6e7f8a9b0c1d
+p4b5c6d7-e8f9-4a0b-1c2d-3e4f5a6b7c8d,2024-01-16T08:00:00Z,admin,2024-01-16T08:00:00Z,admin,Rekha Joshi,+91-3210987656,rekha.joshi@email.com,Mother,a7b8c9d0-e1f2-4a3b-4c5d-6e7f8a9b0c1d
+p5c6d7e8-f9a0-4b1c-2d3e-4f5a6b7c8d9e,2024-01-17T08:00:00Z,admin,2024-01-17T08:00:00Z,admin,Mahesh Singh,+91-2109876544,mahesh.singh@email.com,Father,b8c9d0e1-f2a3-4b4c-5d6e-7f8a9b0c1d2e
+p6d7e8f9-a0b1-4c2d-3e4f-5a6b7c8d9e0f,2024-01-17T08:00:00Z,admin,2024-01-17T08:00:00Z,admin,Radha Singh,+91-2109876545,radha.singh@email.com,Mother,b8c9d0e1-f2a3-4b4c-5d6e-7f8a9b0c1d2e
+p7e8f9a0-b1c2-4d3e-4f5a-6b7c8d9e0f1a,2024-01-17T08:00:00Z,admin,2024-01-17T08:00:00Z,admin,Sanjay Verma,+91-1098765433,sanjay.verma@email.com,Father,c9d0e1f2-a3b4-4c5d-6e7f-8a9b0c1d2e3f
+p8f9a0b1-c2d3-4e4f-5a6b-7c8d9e0f1a2b,2024-01-17T08:00:00Z,admin,2024-01-17T08:00:00Z,admin,Kiran Verma,+91-1098765434,kiran.verma@email.com,Mother,c9d0e1f2-a3b4-4c5d-6e7f-8a9b0c1d2e3f
+p9a0b1c2-d3e4-4f5a-6b7c-8d9e0f1a2b3c,2024-01-17T08:00:00Z,admin,2024-01-17T08:00:00Z,admin,Harish Desai,+91-0987654322,harish.desai@email.com,Father,d0e1f2a3-b4c5-4d6e-7f8a-9b0c1d2e3f4a
+p0b1c2d3-e4f5-4a6b-7c8d-9e0f1a2b3c4d,2024-01-17T08:00:00Z,admin,2024-01-17T08:00:00Z,admin,Seema Desai,+91-0987654323,seema.desai@email.com,Mother,d0e1f2a3-b4c5-4d6e-7f8a-9b0c1d2e3f4a

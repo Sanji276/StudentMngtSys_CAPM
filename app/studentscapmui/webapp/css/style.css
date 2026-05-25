@@ -1,0 +1,15 @@
+/* Enter your custom styles here */
+html,
+body,
+body.sapUiBody,
+#container,
+#__component0,
+.sapTntToolPage,
+.sapTntToolPageContentWrapper {
+    height: 100%;
+    overflow: hidden;
+}
+
+.kpiBox {
+    margin-left: 15px;
+}

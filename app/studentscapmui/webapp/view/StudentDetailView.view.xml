@@ -1,0 +1,320 @@
+<mvc:View
+    controllerName="studentscapmui.controller.StudentDetailView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    displayBlock="true"
+    height="100%">
+
+    <ObjectPageLayout
+        id="studentObjectPage"
+        showAnchorBarPopover="false"
+        upperCaseAnchorBar="false"
+        enableLazyLoading="true">
+
+        <!-- HEADER -->
+        <headerTitle>
+
+            <ObjectPageDynamicHeaderTitle>
+                <heading>
+                    <m:VBox >
+                    
+                        <m:Title
+                        text="{studentDetail>/student/Name}"
+                        level="H2" />
+
+                        <m:Text
+                            text="{studentDetail>/student/Class/Name}" />
+                    </m:VBox>
+                        
+                </heading>
+
+                <snappedHeading>
+                    <m:Title
+                        text="{studentDetail>/student/name}"
+                        level="H3" />
+                </snappedHeading>
+
+                <actions>
+                    <m:Button
+                        text="Edit"
+                        icon="sap-icon://edit"
+                        type="Emphasized" />
+
+                    <m:Button
+                        text="Delete"
+                        icon="sap-icon://delete"
+                        type="Reject" />
+                </actions>
+
+            </ObjectPageDynamicHeaderTitle>
+
+        </headerTitle>
+
+        <!-- HEADER CONTENT -->
+        <headerContent>
+
+            <m:HBox
+                wrap="Wrap"
+                class="sapUiMediumMargin">
+
+                <m:VBox class="sapUiLargeMarginEnd">
+                    <m:Label text="Email" />
+                    <m:Text text="{studentDetail>/student/Email}" />
+                </m:VBox>
+
+                <m:VBox class="sapUiLargeMarginEnd">
+                    <m:Label text="Phone Number" />
+                    <m:Text text="{studentDetail>/student/PhoneNumber}" />
+                </m:VBox>
+
+                <m:VBox class="sapUiLargeMarginEnd">
+                    <m:Label text="Status" />
+                    <m:ObjectStatus
+                        text="{studentDetail>/student/Status}"
+                        state="{= ${studentDetail>/student/Status} === 'Active' ? 'Success' : 'Error' }" />
+                </m:VBox>
+
+            </m:HBox>
+
+        </headerContent>
+
+        <!-- SECTIONS -->
+        <sections>
+
+            <!-- GENERAL SECTION -->
+            <ObjectPageSection>
+                <subSections>
+                    <ObjectPageSubSection
+                        title="General Information"
+                        titleUppercase="false">
+                        <blocks>
+                            <f:Card
+                                class="sapUiMediumMargin"
+                                width="95%">
+
+                                <f:header>
+                                    <card:Header
+                                        title="Student Information"
+                                        subtitle="Basic student details"
+                                        iconSrc="sap-icon://employee" />
+                                </f:header>
+
+                                <f:content>
+
+                                    <m:VBox
+                                        class="sapUiMediumMargin"
+                                        renderType="Bare">
+
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Name" width="150px" />
+                                            <m:Text text="{studentDetail>/student/Name}" />
+
+                                        </m:HBox>
+
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Age" width="150px" />
+                                            <m:ObjectNumber
+                                                number="{studentDetail>/student/Age}" />
+
+                                        </m:HBox>
+
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Email" width="150px" />
+                                            <m:Text text="{studentDetail>/student/RollNumber}" />
+
+                                        </m:HBox>
+
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Email" width="150px" />
+                                            <m:Text text="{studentDetail>/student/Email}" />
+
+                                        </m:HBox>
+
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Phone Number" width="150px" />
+                                            <m:Text text="{studentDetail>/student/PhoneNumber}" />
+
+                                        </m:HBox>
+
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Hire Date" width="150px" />
+                                            <m:Text text="{studentDetail>/student/EnrollmentDate}" />
+
+                                        </m:HBox>
+
+                                        <m:HBox
+                                            justifyContent="SpaceBetween">
+
+                                            <m:Label text="Status" width="150px" />
+
+                                            <m:ObjectStatus
+                                                text="{studentDetail>/student/Status}"                                                
+                                                state="{= ${studentDetail>/student/Status} === 'Active' ? 'Success' : 'Error' }" />
+
+                                        </m:HBox>
+
+                                    </m:VBox>
+
+                                </f:content>
+
+                            </f:Card>
+
+                        </blocks>
+
+                    </ObjectPageSubSection>
+
+                </subSections>
+
+            
+            </ObjectPageSection>
+
+            <ObjectPageSection>
+                <subSections>
+                    <ObjectPageSubSection
+                        title="Class Details"
+                        titleUppercase="false">
+                        <blocks>
+                            <f:Card
+                                class="sapUiMediumMargin"
+                                width="95%">
+                                <f:header>
+                                    <card:Header
+                                        title="Class Information"
+                                        subtitle="Student's class details"
+                                        iconSrc="sap-icon://class" />
+                                </f:header>
+                                <f:content>
+                                    <m:VBox
+                                        class="sapUiMediumMargin"
+                                        renderType="Bare">
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Name" width="150px" />
+                                            <m:Text text="{studentDetail>/student/Class/Name}" />
+                                        </m:HBox>
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Teacher" width="150px" />
+                                            <m:Text text="{studentDetail>/student/Class/Teacher}" />
+                                        </m:HBox>
+                                        <m:HBox
+                                            justifyContent="SpaceBetween"
+                                            class="sapUiTinyMarginBottom">
+
+                                            <m:Label text="Schedule" width="150px" />
+                                            <m:Text text="{studentDetail>/student/Class/Schedule}" />
+                                        </m:HBox>                                       
+                                    </m:VBox>
+                                </f:content>
+                            </f:Card>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+             <ObjectPageSection>
+                <subSections>
+                    <ObjectPageSubSection
+                        title="Parents Details"
+                        titleUppercase="false">
+                        <blocks>
+                            <f:Card
+                                class="sapUiMediumMargin"
+                                width="95%">
+                                <f:header>
+                                    <card:Header
+                                        title="Parents Information"
+                                        subtitle="Student's parents details"
+                                        iconSrc="sap-icon://parents" />
+                                </f:header>
+                                <f:content>
+
+    <m:Table
+        width="100%"
+        inset="false"
+        items="{
+            path: 'studentDetail>/student/Parents'
+        }">
+
+        <m:columns>
+
+            <m:Column>
+                <m:Text text="Name" />
+            </m:Column>
+
+            <m:Column>
+                <m:Text text="Relationship" />
+            </m:Column>
+
+            <m:Column>
+                <m:Text text="Phone Number" />
+            </m:Column>
+
+            <m:Column>
+                <m:Text text="Email" />
+            </m:Column>
+
+        </m:columns>
+
+        <m:items>
+
+            <m:ColumnListItem>
+
+                <m:cells>
+
+                    <m:ObjectIdentifier
+                        title="{studentDetail>Name}" />
+
+                    <m:ObjectStatus
+                        text="{studentDetail>Relationship}"
+                        state="Information" />
+
+                    <m:Text
+                        text="{studentDetail>PhoneNumber}" />
+
+                    <m:Link
+                        text="{studentDetail>Email}"
+                        href="mailto:{studentDetail>Email}" />
+
+                </m:cells>
+
+            </m:ColumnListItem>
+
+        </m:items>
+
+    </m:Table>
+
+</f:content>
+                            </f:Card>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>
